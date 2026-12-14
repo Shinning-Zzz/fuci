@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>浮词 · 试听（真实气声低语）</title>
+  <style>
+    :root { --bg:#0e1413; --text:#e9f1ec; --muted:#8ca099; --accent:#7fcba8; }
+    * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; line-height:1.7; }
+    .wrap { max-width:560px; margin:0 auto; padding:48px 24px 80px; }
+    h1 { font-weight:300; letter-spacing:8px; font-size:32px; margin-bottom:6px; }
+    .sub { color:var(--muted); font-size:13px; margin-bottom:8px; }
+    .badge { display:inline-block; font-size:11px; letter-spacing:1px; color:var(--accent); border:1px solid rgba(127,203,168,0.3); border-radius:999px; padding:3px 12px; margin-bottom:36px; }
+    h2 { font-size:15px; font-weight:600; letter-spacing:2px; color:var(--accent); margin:36px 0 14px; }
+    .note { color:var(--muted); font-size:12.5px; margin-bottom:16px; }
+    .words { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .word-btn {
+      display:flex; flex-direction:column; gap:4px; align-items:flex-start;
+      background:rgba(127,203,168,0.06); border:1px solid rgba(127,203,168,0.2);
+      color:var(--text); border-radius:14px; padding:14px 16px; cursor:pointer; text-align:left;
+    }
+    .word-btn .w { font-size:17px; font-weight:300; letter-spacing:2px; }
+    .word-btn small { color:var(--muted); font-size:11px; letter-spacing:1px; }
+    .word-btn.active { border-color:var(--accent); background:rgba(127,203,168,0.16); }
+    .demo-box { background:rgba(255,255,255,0.02); border:1px solid rgba(140,160,153,0.15); border-radius:16px; padding:24px; text-align:center; }
+    .demo-word { font-size:38px; font-weight:200; letter-spacing:6px; min-height:54px; margin:8px 0 20px; color:var(--text); }
+    .demo-status { color:var(--muted); font-size:12px; letter-spacing:1px; min-height:18px; }
+    .btn { background:var(--accent); color:#0e1413; border:none; border-radius:12px; padding:13px 28px; font-size:15px; font-weight:600; cursor:pointer; margin:6px; }
+    .btn.ghost { background:none; border:1px solid rgba(140,160,153,0.3); color:var(--muted); font-weight:400; }
+    .btn:disabled { opacity:0.4; cursor:default; }
+    .tip { color:var(--muted); font-size:12px; margin-top:28px; line-height:1.9; }
+    .ab { display:flex; flex-direction:column; gap:10px; }
+    .ab-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; background:rgba(127,203,168,0.06); border:1px solid rgba(127,203,168,0.2); border-radius:14px; padding:12px 16px; }
+    .ab-row .w { font-size:15px; font-weight:300; letter-spacing:2px; }
+    .ab-btns { display:flex; gap:8px; flex-shrink:0; }
+    .ab-btn { background:none; border:1px solid rgba(140,160,153,0.3); color:var(--muted); border-radius:999px; padding:6px 14px; font-size:12px; letter-spacing:1px; cursor:pointer; }
+    .ab-btn.active { border-color:var(--accent); color:var(--accent); background:rgba(127,203,168,0.12); }
+    .guide-card { background:rgba(127,203,168,0.06); border:1px solid rgba(127,203,168,0.2); border-radius:14px; padding:14px 16px; }
+    .guide-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:10px; }
+    .guide-head .w { font-size:15px; font-weight:300; letter-spacing:2px; }
+    .guide-line { font-size:12.5px; color:var(--muted); line-height:1.8; }
+    .guide-line b { color:var(--accent); font-weight:400; letter-spacing:1px; margin-right:6px; }
+    .guide-line.cur b { color:var(--muted); }
+    .guide-line.rec { border-left:2px solid var(--accent); padding-left:10px; }
+    .guide-line.rec b { color:var(--accent); }
+    .ab-btn.rec { border-color:rgba(127,203,168,0.5); color:var(--accent); }
+    .guide-why { font-size:11.5px; color:var(--muted); opacity:0.85; margin-top:10px; line-height:1.7; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>浮词 · 试听</h1>
+    <p class="sub">先听声音，再决定。</p>
+    <span class="badge">千问安若柔气声低语 · 指令型音色 · 24kHz</span>
+
+    <h2>一、单曲试听</h2>
+    <p class="note">八个主题各取一词。点哪个听哪个——这就是正式版会用的声音。</p>
+    <div class="words" id="wordGrid"></div>
+
+    <h2>二、完整流程体验（约 90 秒）</h2>
+    <p class="note">每隔几秒念一个互不相关的词，词间留白让你在脑中成像。建议闭眼听。</p>
+    <div class="demo-box">
+      <div class="demo-status" id="demoStatus">待播放</div>
+      <div class="demo-word" id="demoWord">—</div>
+      <button class="btn" id="demoPlay">播放示例</button>
+      <button class="btn ghost" id="demoStop" disabled>停止</button>
+    </div>
+
+    <h2>三、词尾 A/B · 软着陆</h2>
+    <p class="note">部分词原版尾调上扬、或带一段气声 flare。正式版已统一做 320ms 柔尾，让每个词轻轻沉入静默。逐词对比验收。</p>
+    <div class="ab" id="abGrid"></div>
+
+    <h2>四、替换词试听 · A+B 18 条</h2>
+    <p class="note">生僻 / 书面词已换成熟悉意象。原包模型官方下线后，这 18 条用新模型生成；如今整包已用同一模型重生成，全库音色统一。</p>
+    <div class="words" id="replGrid"></div>
+    <div style="text-align:center; margin-top:14px;">
+      <button class="btn" id="replPlayAll">顺序连听</button>
+      <button class="btn ghost" id="replStop" disabled>停止</button>
+    </div>
+
+    <h2>五、音色统一方案 · 试听决策</h2>
+    <p class="note">原包模型下线时的三个候选方案，留档对比。已选定 A（Seren 原音色）并执行：全部 302 条同模型同参数重生成，原包已备份。下方「原」列即统一后的新音色。</p>
+    <div class="ab" id="voiceGrid"></div>
+    <p class="note" style="margin-top:14px;">
+      A · Seren 原音色：与原包同一把嗓音，但新模型不支持气声指令，是干净轻柔的朗读声，气声感消失。<br />
+      B · 安若柔：气声知性女声 + 催眠指令，最接近原包「耳边低语」的氛围，但不是同一把嗓音。<br />
+      C · 龙婉：细腻柔声女声 + 催眠指令，更软更慢，同样不是同一把嗓音。
+    </p>
+
+    <h2>六、替换词长尾版 · A/B</h2>
+    <p class="note">替换词收尾偏早、偏干净。已把每条的衰减段保音调拉长约 0.14s，让气声尾巴拖得更久、更贴近原词。逐词对比「现尾 / 长尾」，或顺序连听全部 18 条长尾版。确认后替换进正式词库。</p>
+    <div class="ab" id="ltGrid"></div>
+    <div style="text-align:center; margin-top:14px;">
+      <button class="btn" id="ltPlayAll">顺序连听长尾版</button>
+      <button class="btn ghost" id="ltStop" disabled>停止</button>
+    </div>
+
+    <h2>七、引导语润色 · A/B</h2>
+    <p class="note">开场白已采用润色三（去掉「回来」的纠正义务，由词流轻轻接住注意力，更不扰困意）；安全阀待定，正式版仍用现版。下方保留各候选供回溯对比。</p>
+    <div class="ab" id="guideGrid"></div>
+
+    <h2>八、完整引导语重生成 · 试听选定</h2>
+    <p class="note">拼接版后半段音色仍偏薄，改为整句单次重生成（不再拼接）。已采用候选三（intro_full6，15.9s）为正式版；现版即候选三。其余候选留档对比。</p>
+    <div class="ab" id="fullGrid"></div>
+
+    <h2>九、音色复刻统一 · A/B</h2>
+    <p class="note">旧模型每次合成音色都会漂移，这是词库音色不一的根源。新方案：用引导语前半段（你确认的基准音色）做样本，创建一枚「复刻音色」，全部词用同一音色 ID 合成——音色从源头锁定。先听基准，再逐词对比「现版 / 复刻」；确认后全量重生成 228 词 + 引导语。</p>
+    <div class="ab" id="cloneGrid"></div>
+    <div style="text-align:center; margin-top:14px;">
+      <button class="btn" id="clonePlayAll">顺序连听复刻版</button>
+      <button class="btn ghost" id="cloneStop" disabled>停止</button>
+    </div>
+
+    <h2>十、新音色候选 · 耳选（舍弃复刻）</h2>
+    <p class="note">改用指令型模型 qwen-audio-3.1-tts-flash 的预置音色：同音色 + 同指令合成完全稳定（实测两遍字节级一致），从根源消除漂移，无需复刻。四个候选都是轻柔气声向，统一指令「轻柔放松、略带气声、语速偏慢、耳边低语」。每音色听三词 + 完整引导语，或「连听」；选定后全量重生成 228 词 + 引导 + 安全阀。</p>
+    <div id="newvoiceGrid" style="display:flex; flex-direction:column; gap:12px;"></div>
+
+    <p class="tip">
+      这是试听页，所以把词显示出来了。正式版播放时屏幕近黑、不显示任何词——词只用来在脑中成像，不用眼睛看。<br />
+      语音包共 228 词（earth / motion / object / plant / sky / sound / texture / water 八主题），此处抽取 16 词试听。<br />
+      引导语与安全阀已生成，正式版开场与中途轻声念出。<br />
+      音色统一已完成（安若柔 · 指令型确定性音色）：228 词 + 2 引导语同一音色，重生成前整包备份在 backup/pre-anruorou-2026-11-30/。<br />
+      开场白已采用润色三；安全阀待定，正式版仍用现版。
+    </p>
+  </div>
+
+  <script>
+    const CAT = { earth:"大地", motion:"动态", object:"器物", plant:"植物", sky:"天空", sound:"声音", texture:"质感", water:"水" };
+    const grid = document.getElementById("wordGrid");
+    const demoStatus = document.getElementById("demoStatus");
+    const demoWord = document.getElementById("demoWord");
+    const demoPlay = document.getElementById("demoPlay");
+    const demoStop = document.getElementById("demoStop");
+
+    let index = [];
+    let single = null;
+    let demoToken = 0;
+    let demoAudio = null;
+
+    function stopSingle() {
+      if (single) { single.pause(); single = null; }
+      [...grid.children].forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".ab-btn.active").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#replGrid .word-btn.active").forEach((b) => b.classList.remove("active"));
+      stopLt();
+      stopClone();
+      stopNew();
+    }
+    function stopDemo() {
+      demoToken++;
+      if (demoAudio) { demoAudio.pause(); demoAudio = null; }
+      demoPlay.disabled = false;
+      demoStop.disabled = true;
+    }
+
+    const play = (src) => new Promise((res, rej) => {
+      demoAudio = new Audio(src);
+      demoAudio.onended = res;
+      demoAudio.onerror = rej;
+      demoAudio.play().catch(rej);
+    });
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    demoStop.addEventListener("click", () => {
+      stopDemo();
+      demoStatus.textContent = "已停止";
+      demoWord.textContent = "—";
+    });
+
+    demoPlay.addEventListener("click", async () => {
+      stopSingle();
+      stopRepl();
+      const token = ++demoToken;
+      demoPlay.disabled = true;
+      demoStop.disabled = false;
+      const alive = () => token === demoToken;
+      const order = ["earth","water","sky","motion","object","plant","sound","texture"];
+      const seq = order.map((c) => index.find((x) => x.cat === c)).filter(Boolean);
+      const extra = ["earth_002","water_002"].map((id) => index.find((x) => x.id === id)).filter(Boolean);
+      seq.push(...extra);
+      try {
+        demoStatus.textContent = "引导（正式版会轻声念出）";
+        demoWord.textContent = "给每个词配个画面";
+        await wait(3500);
+        if (!alive()) return;
+        for (const w of seq) {
+          demoStatus.textContent = "停顿 · 在脑中看见它";
+          demoWord.textContent = "·";
+          await wait(7000);
+          if (!alive()) return;
+          demoStatus.textContent = "念词";
+          demoWord.textContent = w.text;
+          await play(w.file);
+          if (!alive()) return;
+        }
+        demoStatus.textContent = "示例结束 · 正式版会渐弱归于静默";
+        demoWord.textContent = "晚";
+        demoPlay.disabled = false;
+        demoStop.disabled = true;
+      } catch {
+        if (alive()) { demoStatus.textContent = "播放出错，请重试"; demoPlay.disabled = false; demoStop.disabled = true; }
+      }
+    });
+
+    (async () => {
+      index = await (await fetch("assets/words/index.json")).json();
+      const seen = new Set();
+      for (const w of index) {
+        if (seen.has(w.cat)) continue;
+        seen.add(w.cat);
+        const btn = document.createElement("button");
+        btn.className = "word-btn";
+        btn.innerHTML = `<span class="w">${w.text}</span><small>${CAT[w.cat] || w.cat} · ${w.durSec}s</small>`;
+        btn.addEventListener("click", () => {
+          stopDemo();
+          stopSingle();
+          stopRepl();
+          btn.classList.add("active");
+          single = new Audio(w.file);
+          single.play();
+          single.onended = () => btn.classList.remove("active");
+        });
+        grid.appendChild(btn);
+      }
+    })();
+
+    const AB = [
+      ["texture_017", "温温的木把手"],
+      ["sky_022", "稀疏的星光"],
+      ["water_001", "缓慢流动的溪水"],
+      ["earth_001", "河底的鹅卵石"],
+    ];
+    const abGrid = document.getElementById("abGrid");
+    for (const [id, text] of AB) {
+      const row = document.createElement("div");
+      row.className = "ab-row";
+      row.innerHTML = `<span class="w">${text}</span><span class="ab-btns"><button class="ab-btn" data-v="old">原尾</button><button class="ab-btn" data-v="new">柔尾</button></span>`;
+      row.querySelectorAll(".ab-btn").forEach((b) => b.addEventListener("click", () => {
+        stopDemo();
+        stopSingle();
+        stopRepl();
+        b.classList.add("active");
+        single = new Audio(b.dataset.v === "old" ? `assets/preview/tails/${id}.wav` : `assets/words/${id}.wav`);
+        single.play();
+        single.onended = () => b.classList.remove("active");
+      }));
+      abGrid.appendChild(row);
+    }
+
+    const VOICE_ITEMS = [
+      ["earth_001", "河底的鹅卵石"],
+      ["water_001", "缓慢流动的溪水"],
+      ["sky_001", "黄昏时分的云"],
+      ["plant_001", "湿润的苔藓"],
+      ["intro", "引导语"],
+    ];
+    const voiceGrid = document.getElementById("voiceGrid");
+    for (const [id, text] of VOICE_ITEMS) {
+      const row = document.createElement("div");
+      row.className = "ab-row";
+      row.innerHTML = `<span class="w">${text}</span><span class="ab-btns"><button class="ab-btn" data-v="orig">原</button><button class="ab-btn" data-v="a">A</button><button class="ab-btn" data-v="b">B</button><button class="ab-btn" data-v="c">C</button></span>`;
+      row.querySelectorAll(".ab-btn").forEach((b) => b.addEventListener("click", () => {
+        stopDemo();
+        stopSingle();
+        stopRepl();
+        b.classList.add("active");
+        single = new Audio(b.dataset.v === "orig" ? `assets/words/${id}.wav` : `assets/preview/voice/${id}_${b.dataset.v}.wav`);
+        single.play();
+        single.onended = () => b.classList.remove("active");
+      }));
+      voiceGrid.appendChild(row);
+    }
+
+    const REPL_IDS = ["plant_005","plant_040","sky_036","sky_037","sound_026","texture_034","motion_007","motion_006","earth_018","earth_035","earth_028","motion_033","motion_035","sky_010","texture_021","plant_010","object_014","plant_033"];
+    const replGrid = document.getElementById("replGrid");
+    const replPlayAll = document.getElementById("replPlayAll");
+    const replStopBtn = document.getElementById("replStop");
+    let replAudio = null, replToken = 0, replWords = [];
+    function stopRepl() {
+      replToken++;
+      if (replAudio) { replAudio.pause(); replAudio = null; }
+      replPlayAll.disabled = false;
+      replStopBtn.disabled = true;
+      [...replGrid.children].forEach((b) => b.classList.remove("active"));
+    }
+    const playRepl = (src) => new Promise((res, rej) => {
+      replAudio = new Audio(src);
+      replAudio.onended = res;
+      replAudio.onerror = rej;
+      replAudio.play().catch(rej);
+    });
+    replStopBtn.addEventListener("click", stopRepl);
+    replPlayAll.addEventListener("click", async () => {
+      stopDemo();
+      stopSingle();
+      stopRepl();
+      const token = ++replToken;
+      replPlayAll.disabled = true;
+      replStopBtn.disabled = false;
+      for (const w of replWords) {
+        if (token !== replToken) return;
+        const btn = replGrid.querySelector(`[data-id="${w.id}"]`);
+        btn.classList.add("active");
+        btn.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        try { await playRepl(w.file); } catch { break; }
+        btn.classList.remove("active");
+        await wait(900);
+      }
+      if (token === replToken) { replPlayAll.disabled = false; replStopBtn.disabled = true; }
+    });
+    (async () => {
+      const all = await (await fetch("assets/words/index.json")).json();
+      replWords = REPL_IDS.map((id) => all.find((w) => w.id === id)).filter(Boolean);
+      for (const w of replWords) {
+        const btn = document.createElement("button");
+        btn.className = "word-btn";
+        btn.dataset.id = w.id;
+        btn.innerHTML = `<span class="w">${w.text}</span><small>${CAT[w.cat] || w.cat} · ${w.durSec}s</small>`;
+        btn.addEventListener("click", () => {
+          stopDemo();
+          stopSingle();
+          stopRepl();
+          btn.classList.add("active");
+          single = new Audio(w.file);
+          single.play();
+          single.onended = () => btn.classList.remove("active");
+        });
+        replGrid.appendChild(btn);
+      }
+    })();
+
+    const LT_AB = [
+      ["plant_005", "厚厚的落叶"],
+      ["sky_037", "淡淡的雾"],
+      ["motion_007", "轻轻坠下的露珠"],
+      ["earth_035", "见底的小河"],
+      ["plant_033", "柔软的花瓣"],
+    ];
+    const ltGrid = document.getElementById("ltGrid");
+    const ltPlayAll = document.getElementById("ltPlayAll");
+    const ltStopBtn = document.getElementById("ltStop");
+    let ltAudio = null, ltToken = 0;
+    function stopLt() {
+      ltToken++;
+      if (ltAudio) { ltAudio.pause(); ltAudio = null; }
+      ltPlayAll.disabled = false;
+      ltStopBtn.disabled = true;
+      document.querySelectorAll("#ltGrid .ab-btn.active").forEach((b) => b.classList.remove("active"));
+    }
+    for (const [id, text] of LT_AB) {
+      const row = document.createElement("div");
+      row.className = "ab-row";
+      row.dataset.id = id;
+      row.innerHTML = `<span class="w">${text}</span><span class="ab-btns"><button class="ab-btn" data-v="cur">现尾</button><button class="ab-btn" data-v="long">长尾</button></span>`;
+      row.querySelectorAll(".ab-btn").forEach((b) => b.addEventListener("click", () => {
+        stopDemo();
+        stopSingle();
+        stopRepl();
+        b.classList.add("active");
+        single = new Audio(b.dataset.v === "cur" ? `assets/words/${id}.wav` : `assets/preview/repl-longtail/${id}.wav`);
+        single.play();
+        single.onended = () => b.classList.remove("active");
+      }));
+      ltGrid.appendChild(row);
+    }
+    const playLt = (src) => new Promise((res, rej) => {
+      ltAudio = new Audio(src);
+      ltAudio.onended = res;
+      ltAudio.onerror = rej;
+      ltAudio.play().catch(rej);
+    });
+    ltStopBtn.addEventListener("click", stopLt);
+    ltPlayAll.addEventListener("click", async () => {
+      stopDemo();
+      stopSingle();
+      stopRepl();
+      const token = ++ltToken;
+      ltPlayAll.disabled = true;
+      ltStopBtn.disabled = false;
+      for (const id of REPL_IDS) {
+        if (token !== ltToken) return;
+        const btn = ltGrid.querySelector(`[data-id="${id}"] [data-v="long"]`);
+        if (btn) { btn.classList.add("active"); btn.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+        try { await playLt(`assets/preview/repl-longtail/${id}.wav`); } catch { break; }
+        if (btn) btn.classList.remove("active");
+        await wait(900);
+      }
+      if (token === ltToken) { ltPlayAll.disabled = false; ltStopBtn.disabled = true; }
+    });
+
+    const GUIDE_AB = [
+      { id: "intro", label: "开场白", curLabel: "正式版 · 润色三", adoptedCur: true,
+        cur: "每个词，都会自己浮现成画面。无须追问，不必挽留。飘远了，就由它飘着——下一个词，会轻轻接住你。",
+        why: "已采用润色三为正式开场白：去掉「回来」的纠正义务，改由词流轻轻接住注意力——飘向睡眠本身就是成功，不是偏差，更不扰困意。下方保留润色一 / 二供回溯。",
+        vars: [
+          { v: "v1", name: "润色一", secs: "16.2s", text: "不必听清每个词，让它化作一幅画面，在黑暗里轻轻浮现。思绪飘远了，就慢慢地，飘回来。" },
+          { v: "v2", name: "润色二", secs: "11.7s", text: "每个词，都会自己浮现成画面。无须追问，不必挽留。飘远了，就轻轻地，回来。" },
+        ] },
+      { id: "valve", label: "安全阀", curLabel: "现版",
+        cur: "如果还很清醒，起来坐一会儿，也很好。",
+        why: "安全阀尚未选定，正式版仍用现版；润色一 / 二供试听对比，选定后替换。",
+        vars: [
+          { v: "v1", name: "润色一", secs: "6.5s", text: "若睡意尚远，起身小坐片刻，也很好。" },
+          { v: "v2", name: "润色二", secs: "10.7s", text: "若清醒仍浓，不妨起身，在夜色里小坐。睡意，会自己回来。" },
+        ] },
+    ];
+    const guideGrid = document.getElementById("guideGrid");
+    for (const g of GUIDE_AB) {
+      const card = document.createElement("div");
+      card.className = "guide-card";
+      const curLabel = g.curLabel || "现版";
+      const btns = [`<button class="ab-btn${g.adoptedCur ? " rec" : ""}" data-v="cur">${curLabel}</button>`]
+        .concat(g.vars.map((v) => `<button class="ab-btn${v.rec ? " rec" : ""}" data-v="${v.v}">${v.name}${v.rec ? " · 荐" : ""}</button>`)).join("");
+      const lines = [`<div class="guide-line cur${g.adoptedCur ? " rec" : ""}"><b>${curLabel}</b>${g.cur}</div>`]
+        .concat(g.vars.map((v) => `<div class="guide-line${v.rec ? " rec" : ""}"><b>${v.name} · ${v.secs}</b>${v.text}</div>`)).join("");
+      const why = g.why ? `<div class="guide-why">${g.why}</div>` : "";
+      card.innerHTML = `<div class="guide-head"><span class="w">${g.label}</span><span class="ab-btns">${btns}</span></div>${lines}${why}`;
+      card.querySelectorAll(".ab-btn").forEach((b) => b.addEventListener("click", () => {
+        stopDemo();
+        stopSingle();
+        stopRepl();
+        b.classList.add("active");
+        const src = b.dataset.v === "cur" ? `assets/words/${g.id}.wav` : `assets/preview/guides/${g.id}_${b.dataset.v}.wav`;
+        single = new Audio(src);
+        single.play();
+        single.onended = () => b.classList.remove("active");
+      }));
+      guideGrid.appendChild(card);
+    }
+
+    const FULL_INTRO = [
+      { name: "现版 · 已采用候选三", secs: "15.9s", src: "assets/words/intro.wav", rec: true },
+      { name: "候选一", secs: "15.2s", src: "assets/preview/guides/intro_full1.wav" },
+      { name: "候选二", secs: "18.6s", src: "assets/preview/guides/intro_full2.wav" },
+      { name: "候选三 · 已采用", secs: "15.9s", src: "assets/preview/guides/intro_full6.wav", rec: true },
+      { name: "候选四", secs: "18.7s", src: "assets/preview/guides/intro_full4.wav" },
+      { name: "候选五", secs: "16.3s", src: "assets/preview/guides/intro_full5.wav" },
+      { name: "候选六", secs: "15.0s", src: "assets/preview/guides/intro_full3.wav" },
+    ];
+    const fullGrid = document.getElementById("fullGrid");
+    for (const c of FULL_INTRO) {
+      const row = document.createElement("div");
+      row.className = "ab-row";
+      row.innerHTML = `<span class="w">${c.name} · ${c.secs}</span><span class="ab-btns"><button class="ab-btn${c.rec ? " rec" : ""}">试听</button></span>`;
+      row.querySelector(".ab-btn").addEventListener("click", (e) => {
+        stopDemo(); stopSingle(); stopRepl();
+        const b = e.currentTarget; b.classList.add("active");
+        single = new Audio(c.src); single.play();
+        single.onended = () => b.classList.remove("active");
+      });
+      fullGrid.appendChild(row);
+    }
+
+    const CLONE_IDS = ["earth_001","motion_001","object_001","plant_001","sky_001","sound_001","texture_001","water_001"];
+    const cloneGrid = document.getElementById("cloneGrid");
+    const clonePlayAll = document.getElementById("clonePlayAll");
+    const cloneStopBtn = document.getElementById("cloneStop");
+    let cloneAudio = null, cloneToken = 0;
+    function stopClone() {
+      cloneToken++;
+      if (cloneAudio) { cloneAudio.pause(); cloneAudio = null; }
+      clonePlayAll.disabled = false;
+      cloneStopBtn.disabled = true;
+      document.querySelectorAll("#cloneGrid .ab-btn.active").forEach((b) => b.classList.remove("active"));
+    }
+    const playClone = (src) => new Promise((res, rej) => {
+      cloneAudio = new Audio(src);
+      cloneAudio.onended = res;
+      cloneAudio.onerror = rej;
+      cloneAudio.play().catch(rej);
+    });
+    cloneStopBtn.addEventListener("click", stopClone);
+    function cloneRow(label, btns) {
+      const row = document.createElement("div");
+      row.className = "ab-row";
+      row.innerHTML = `<span class="w">${label}</span><span class="ab-btns">${btns.map((b) => `<button class="ab-btn" data-src="${b.src}">${b.name}</button>`).join("")}</span>`;
+      row.querySelectorAll(".ab-btn").forEach((b) => b.addEventListener("click", () => {
+        stopDemo(); stopSingle(); stopRepl();
+        b.classList.add("active");
+        single = new Audio(b.dataset.src);
+        single.play();
+        single.onended = () => b.classList.remove("active");
+      }));
+      cloneGrid.appendChild(row);
+    }
+    (async () => {
+      const all = await (await fetch("assets/words/index.json")).json();
+      cloneRow("基准 · 引导语前半段", [{ name: "试听基准", src: "assets/preview/clone/reference.wav" }]);
+      for (const id of CLONE_IDS) {
+        const w = all.find((x) => x.id === id);
+        if (!w) continue;
+        cloneRow(w.text, [
+          { name: "现版", src: `assets/words/${id}.wav` },
+          { name: "复刻", src: `assets/preview/clone/${id}.wav` },
+        ]);
+      }
+      cloneRow("稳定性 · 河底的鹅卵石", [
+        { name: "复刻 · 第一遍", src: "assets/preview/clone/earth_001.wav" },
+        { name: "复刻 · 第二遍", src: "assets/preview/clone/earth_001_t2.wav" },
+      ]);
+    })();
+    clonePlayAll.addEventListener("click", async () => {
+      stopDemo(); stopSingle(); stopRepl();
+      const token = ++cloneToken;
+      clonePlayAll.disabled = true;
+      cloneStopBtn.disabled = false;
+      for (const id of CLONE_IDS) {
+        if (token !== cloneToken) return;
+        const btn = cloneGrid.querySelector(`[data-src="assets/preview/clone/${id}.wav"]`);
+        if (btn) { btn.classList.add("active"); btn.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+        try { await playClone(`assets/preview/clone/${id}.wav`); } catch { break; }
+        if (btn) btn.classList.remove("active");
+        await wait(900);
+      }
+      if (token === cloneToken) { clonePlayAll.disabled = false; cloneStopBtn.disabled = true; }
+    });
+
+    const newvoiceGrid = document.getElementById("newvoiceGrid");
+    let nvAudio = null, nvToken = 0;
+    function stopNew() {
+      nvToken++;
+      if (nvAudio) { nvAudio.pause(); nvAudio = null; }
+      document.querySelectorAll("#newvoiceGrid .ab-btn.active").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll("#newvoiceGrid .nv-play").forEach((b) => { b.disabled = false; });
+    }
+    const playNv = (src) => new Promise((res, rej) => {
+      nvAudio = new Audio(src);
+      nvAudio.onended = res;
+      nvAudio.onerror = rej;
+      nvAudio.play().catch(rej);
+    });
+    (async () => {
+      const report = await (await fetch("assets/preview/newvoice/report.json")).json();
+      for (const v of report) {
+        const card = document.createElement("div");
+        card.className = "guide-card";
+        const wordBtns = v.clips.map((c) => `<button class="ab-btn" data-src="assets/preview/newvoice/${v.tag}_${c.id}.wav">${c.text} · ${c.durSec}s</button>`).join("");
+        card.innerHTML = `<div class="guide-head"><span class="w">${v.name} · ${v.desc}</span><span class="ab-btns"><button class="ab-btn nv-play">连听</button></span></div><div class="ab-btns" style="flex-wrap:wrap; gap:8px;">${wordBtns}</div>`;
+        card.querySelectorAll(".ab-btn[data-src]").forEach((b) => b.addEventListener("click", () => {
+          stopDemo(); stopSingle(); stopRepl();
+          b.classList.add("active");
+          single = new Audio(b.dataset.src);
+          single.play();
+          single.onended = () => b.classList.remove("active");
+        }));
+        const playBtn = card.querySelector(".nv-play");
+        playBtn.addEventListener("click", async () => {
+          stopDemo(); stopSingle(); stopRepl();
+          const token = ++nvToken;
+          playBtn.disabled = true;
+          for (const c of v.clips) {
+            if (token !== nvToken) return;
+            const b = card.querySelector(`[data-src="assets/preview/newvoice/${v.tag}_${c.id}.wav"]`);
+            if (b) { b.classList.add("active"); b.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+            try { await playNv(`assets/preview/newvoice/${v.tag}_${c.id}.wav`); } catch { break; }
+            if (b) b.classList.remove("active");
+            await wait(700);
+          }
+          if (token === nvToken) playBtn.disabled = false;
+        });
+        newvoiceGrid.appendChild(card);
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "fuci",
+  "version": "1.0.0",
+  "private": true,
+  "description": "浮词 · 音频主导的认知洗牌助眠 PWA",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node tools/server.mjs",
+    "check": "node tools/check-assets.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

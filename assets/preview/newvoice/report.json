@@ -1,0 +1,114 @@
+[
+  {
+    "tag": "anruorou",
+    "name": "安若柔",
+    "desc": "气声 · 知性",
+    "voice": "anruorou_v3.1",
+    "clips": [
+      {
+        "id": "earth_001",
+        "text": "河底的鹅卵石",
+        "durSec": 2.1
+      },
+      {
+        "id": "water_001",
+        "text": "缓慢流动的溪水",
+        "durSec": 2.26
+      },
+      {
+        "id": "sky_001",
+        "text": "黄昏时分的云",
+        "durSec": 2.18
+      },
+      {
+        "id": "intro",
+        "text": "引导语",
+        "durSec": 13.3
+      }
+    ]
+  },
+  {
+    "tag": "longwan",
+    "name": "龙婉",
+    "desc": "细腻 · 柔声",
+    "voice": "longwan_v3.1",
+    "clips": [
+      {
+        "id": "earth_001",
+        "text": "河底的鹅卵石",
+        "durSec": 2.98
+      },
+      {
+        "id": "water_001",
+        "text": "缓慢流动的溪水",
+        "durSec": 3.3
+      },
+      {
+        "id": "sky_001",
+        "text": "黄昏时分的云",
+        "durSec": 2.42
+      },
+      {
+        "id": "intro",
+        "text": "引导语",
+        "durSec": 14.98
+      }
+    ]
+  },
+  {
+    "tag": "lingxin",
+    "name": "龙安灵心",
+    "desc": "温柔守候 · 旗舰",
+    "voice": "longanlingxin_v3.1",
+    "clips": [
+      {
+        "id": "earth_001",
+        "text": "河底的鹅卵石",
+        "durSec": 1.86
+      },
+      {
+        "id": "water_001",
+        "text": "缓慢流动的溪水",
+        "durSec": 2.1
+      },
+      {
+        "id": "sky_001",
+        "text": "黄昏时分的云",
+        "durSec": 1.86
+      },
+      {
+        "id": "intro",
+        "text": "引导语",
+        "durSec": 11.94
+      }
+    ]
+  },
+  {
+    "tag": "longyuan",
+    "name": "龙媛",
+    "desc": "温暖 · 治愈",
+    "voice": "longyuan_v3.1",
+    "clips": [
+      {
+        "id": "earth_001",
+        "text": "河底的鹅卵石",
+        "durSec": 2.74
+      },
+      {
+        "id": "water_001",
+        "text": "缓慢流动的溪水",
+        "durSec": 2.82
+      },
+      {
+        "id": "sky_001",
+        "text": "黄昏时分的云",
+        "durSec": 2.5
+      },
+      {
+        "id": "intro",
+        "text": "引导语",
+        "durSec": 13.7
+      }
+    ]
+  }
+]

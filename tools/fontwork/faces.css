@@ -1,0 +1,72 @@
+@font-face {
+  font-family: "Fuci WenKai";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/brand/wenkai-62.woff2") format("woff2");
+  unicode-range: U+6A90;
+}
+@font-face {
+  font-family: "Fuci WenKai";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/brand/wenkai-110.woff2") format("woff2");
+  unicode-range: U+5CB8;
+}
+@font-face {
+  font-family: "Fuci WenKai";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/brand/wenkai-111.woff2") format("woff2");
+  unicode-range: U+6D6E;
+}
+@font-face {
+  font-family: "Fuci WenKai";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/brand/wenkai-113.woff2") format("woff2");
+  unicode-range: U+96E8, U+6D0B, U+6F6E;
+}
+@font-face {
+  font-family: "Fuci WenKai";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/brand/wenkai-115.woff2") format("woff2");
+  unicode-range: U+8BCD, U+8FDC;
+}
+@font-face {
+  font-family: "Fuci WenKai";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/brand/wenkai-116.woff2") format("woff2");
+  unicode-range: U+8FDE, U+59CB;
+}
+@font-face {
+  font-family: "Fuci WenKai";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/brand/wenkai-117.woff2") format("woff2");
+  unicode-range: U+58F0, U+6D77;
+}
+@font-face {
+  font-family: "Fuci WenKai";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/brand/wenkai-118.woff2") format("woff2");
+  unicode-range: U+5916, U+606F, U+5F00;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/brand/cormorant-italic.woff2") format("woff2");
+  unicode-range: U+73, U+6C, U+65, U+70, U+20, U+77, U+2E;
+}

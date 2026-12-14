@@ -1,0 +1,17 @@
+{
+  "name": "浮词 · 睡前洗牌",
+  "short_name": "浮词",
+  "description": "音频主导的睡前认知洗牌工具，把胡思乱想换成无逻辑的入睡意象。",
+  "lang": "zh-CN",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#040807",
+  "theme_color": "#040807",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

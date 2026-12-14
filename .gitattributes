@@ -1,0 +1,9 @@
+# 统一换行，避免 Windows / macOS 之间出现整文件 diff
+* text=auto eol=lf
+
+# 二进制素材不参与 diff、不换行转换
+*.wav binary
+*.mp3 binary
+*.png binary
+*.woff2 binary
+*.ttf binary

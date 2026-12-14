@@ -1,0 +1,44 @@
+# 依赖与包管理器缓存
+node_modules/
+_cacache/
+_npx/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 构建产物：站点直接从仓库根目录发布，dist/ 是早期手工产物
+dist/
+
+# 本地备份（旧语音包，60MB+）
+backup/
+
+# 生成过程的断点状态，可再生
+assets/words/.*.json
+
+# 密钥
+.env
+.env.*
+!.env.example
+
+# 生成脚本的临时产物与日志
+tools/clean/
+tools/**/clean/
+tools/ambient-src/
+tools/*.log
+tools/**/*.log
+tools/newvoice-probe/
+tools/voice-clone-probe/
+tools/fontwork/cormorant/
+tools/fontwork/package/
+tools/fontwork/preview-out/
+tools/fontwork/node_modules/
+
+# Qoder 发布元数据（含站点 projectId，不入库）
+.浮词.qoder.site
+
+# 编辑器与系统
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml

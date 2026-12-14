@@ -1,0 +1,50 @@
+[
+  {
+    "id": "earth_001",
+    "text": "河底的鹅卵石",
+    "origDur": 2.02,
+    "cloneDur": 3.86
+  },
+  {
+    "id": "motion_001",
+    "text": "缓缓落下的雪",
+    "origDur": 2.02,
+    "cloneDur": 3.22
+  },
+  {
+    "id": "object_001",
+    "text": "一块旧木头",
+    "origDur": 1.78,
+    "cloneDur": 2.02
+  },
+  {
+    "id": "plant_001",
+    "text": "湿润的苔藓",
+    "origDur": 2.02,
+    "cloneDur": 2.1
+  },
+  {
+    "id": "sky_001",
+    "text": "黄昏时分的云",
+    "origDur": 2.74,
+    "cloneDur": 2.34
+  },
+  {
+    "id": "sound_001",
+    "text": "远处的雨声",
+    "origDur": 2.02,
+    "cloneDur": 1.94
+  },
+  {
+    "id": "texture_001",
+    "text": "细腻的沙",
+    "origDur": 1.46,
+    "cloneDur": 1.54
+  },
+  {
+    "id": "water_001",
+    "text": "缓慢流动的溪水",
+    "origDur": 2.34,
+    "cloneDur": 2.5
+  }
+]

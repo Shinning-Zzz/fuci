@@ -1,0 +1,114 @@
+[
+  {
+    "id": "earth_001",
+    "text": "河底的鹅卵石",
+    "cat": "earth",
+    "file": "assets/serena/earth_001.wav",
+    "durSec": 2.02
+  },
+  {
+    "id": "earth_002",
+    "text": "圆润的鹅卵石",
+    "cat": "earth",
+    "file": "assets/serena/earth_002.wav",
+    "durSec": 2.18
+  },
+  {
+    "id": "motion_001",
+    "text": "缓缓落下的雪",
+    "cat": "motion",
+    "file": "assets/serena/motion_001.wav",
+    "durSec": 2.1
+  },
+  {
+    "id": "motion_002",
+    "text": "轻轻飘下的叶",
+    "cat": "motion",
+    "file": "assets/serena/motion_002.wav",
+    "durSec": 3.22
+  },
+  {
+    "id": "object_001",
+    "text": "一块旧木头",
+    "cat": "object",
+    "file": "assets/serena/object_001.wav",
+    "durSec": 2.02
+  },
+  {
+    "id": "object_002",
+    "text": "木纹的纹理",
+    "cat": "object",
+    "file": "assets/serena/object_002.wav",
+    "durSec": 2.34
+  },
+  {
+    "id": "plant_001",
+    "text": "湿润的苔藓",
+    "cat": "plant",
+    "file": "assets/serena/plant_001.wav",
+    "durSec": 2.26
+  },
+  {
+    "id": "plant_002",
+    "text": "石阶上的青苔",
+    "cat": "plant",
+    "file": "assets/serena/plant_002.wav",
+    "durSec": 1.7
+  },
+  {
+    "id": "sky_001",
+    "text": "黄昏时分的云",
+    "cat": "sky",
+    "file": "assets/serena/sky_001.wav",
+    "durSec": 1.7
+  },
+  {
+    "id": "sky_002",
+    "text": "慢慢移动的云",
+    "cat": "sky",
+    "file": "assets/serena/sky_002.wav",
+    "durSec": 2.34
+  },
+  {
+    "id": "sound_001",
+    "text": "远处的雨声",
+    "cat": "sound",
+    "file": "assets/serena/sound_001.wav",
+    "durSec": 2.02
+  },
+  {
+    "id": "sound_002",
+    "text": "淅淅沥沥的雨",
+    "cat": "sound",
+    "file": "assets/serena/sound_002.wav",
+    "durSec": 1.94
+  },
+  {
+    "id": "texture_001",
+    "text": "细腻的沙",
+    "cat": "texture",
+    "file": "assets/serena/texture_001.wav",
+    "durSec": 2.02
+  },
+  {
+    "id": "texture_002",
+    "text": "温热的沙",
+    "cat": "texture",
+    "file": "assets/serena/texture_002.wav",
+    "durSec": 2.82
+  },
+  {
+    "id": "water_001",
+    "text": "缓慢流动的溪水",
+    "cat": "water",
+    "file": "assets/serena/water_001.wav",
+    "durSec": 4.5
+  },
+  {
+    "id": "water_002",
+    "text": "溪底的鹅卵石",
+    "cat": "water",
+    "file": "assets/serena/water_002.wav",
+    "durSec": 1.94
+  }
+]
