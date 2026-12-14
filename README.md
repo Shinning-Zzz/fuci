@@ -8,6 +8,7 @@
 近黑画面、气声低语、词间留白，三十分钟里越说越慢、越说越轻，最后归于静默。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-8fb3a8.svg)](LICENSE)
+[![Check](https://github.com/Shinning-Zzz/fuci/actions/workflows/ci.yml/badge.svg)](https://github.com/Shinning-Zzz/fuci/actions/workflows/ci.yml)
 [![PWA](https://img.shields.io/badge/PWA-离线可用-6b8f83.svg)](manifest.webmanifest)
 [![No build](https://img.shields.io/badge/build-none-c9a35c.svg)](#本地运行)
 [![在线体验](https://img.shields.io/badge/在线体验-fuci-c9a35c.svg)](https://shinning-zzz.github.io/fuci/)

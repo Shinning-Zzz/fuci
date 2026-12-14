@@ -24,9 +24,40 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+
+      # Pages 没启用时不要让工作流报红，直接跳过并留下说明。
+      - name: 确认 Pages 已启用
+        id: pages
+        uses: actions/github-script@v7
+        with:
+          script: |
+            try {
+              const { data } = await github.rest.repos.getPages({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+              });
+              if (data.build_type === 'workflow') {
+                core.info('Pages 已启用，来源为 GitHub Actions。');
+                core.setOutput('enabled', 'true');
+              } else {
+                core.notice(
+                  `Pages 已启用，但来源是 "${data.build_type}"。请在 Settings → Pages → Source 选择 GitHub Actions。`
+                );
+                core.setOutput('enabled', 'false');
+              }
+            } catch (e) {
+              core.notice('Pages 尚未启用，跳过部署。启用后重跑本工作流即可。');
+              core.setOutput('enabled', 'false');
+            }
+
       - uses: actions/configure-pages@v5
+        if: steps.pages.outputs.enabled == 'true'
+
       - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.enabled == 'true'
         with:
           path: .
+
       - id: deployment
+        if: steps.pages.outputs.enabled == 'true'
         uses: actions/deploy-pages@v4
