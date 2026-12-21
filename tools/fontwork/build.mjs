@@ -41,9 +41,21 @@ for (const block of css.split("@font-face").slice(1)) {
 }
 
 const cgText = "sleep well.";
-const cgSrc = fs.readFileSync(path.join(import.meta.dirname, "cormorant/package/files/cormorant-garamond-latin-500-italic.woff2"));
+const cgPath = path.join(import.meta.dirname, "cormorant/package/files/cormorant-garamond-latin-500-italic.woff2");
+const cgSrc = fs.readFileSync(cgPath);
 const cgSub = await subsetFont(cgSrc, cgText, { targetFormat: "woff2" });
 emit("cormorant-italic.woff2", cgSub, "Cormorant Garamond", "italic", 500, rangeOf(cgText));
+
+// 英文界面整套文案：直接用拉丁全集（约 23KB），不按用字裁剪，避免后续文案改字缺字形
+emit(
+  "cormorant-latin-500-italic.woff2",
+  cgSrc,
+  "Fuci Cormorant",
+  "italic",
+  500,
+  "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, " +
+    "U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+);
 
 fs.writeFileSync(path.join(import.meta.dirname, "faces.css"), faces.join("\n") + "\n");
 console.log("faces:", faces.length);

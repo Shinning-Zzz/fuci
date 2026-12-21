@@ -1,12 +1,14 @@
 /* 浮词 Service Worker · 离线优先 */
-const VERSION = "fuci-v59";
+const VERSION = "fuci-v60";
 const SHELL = [
   "./",
   "index.html",
   "style.css",
+  "i18n.js",
   "ambient.js",
   "app.js",
   "manifest.webmanifest",
+  "manifest.en.webmanifest",
   "audition.html",
   "assets/words/index.json",
   "assets/serena/index.json",
@@ -25,6 +27,7 @@ const SHELL = [
   "assets/brand/wenkai-117.woff2",
   "assets/brand/wenkai-118.woff2",
   "assets/brand/cormorant-italic.woff2",
+  "assets/brand/cormorant-latin-500-italic.woff2",
 ];
 
 self.addEventListener("install", (e) => {

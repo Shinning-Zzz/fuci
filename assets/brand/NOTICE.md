@@ -4,16 +4,19 @@
 
 ## 字体（SIL Open Font License 1.1）
 
-页面用到的两类字体都是**子集化后的 woff2**，只包含界面实际出现过的字符
-（每个文件 0.9–1.6KB），由 `tools/fontwork/build.mjs` 从上游字体切出。
+页面用到的字体均为离线内置的 woff2，由 `tools/fontwork/build.mjs` 从上游字体生成：
+中文界面按实际用字切成小子集（每个 0.9–1.6KB），英文界面使用 Cormorant Garamond
+的拉丁字符集（约 23KB）。
 
-| 文件 | 上游字体 | 版权 | 协议 |
-| --- | --- | --- | --- |
-| `wenkai-*.woff2`（字体族名 `Fuci WenKai`） | 霞鹜文楷 LXGW WenKai | LXGW（落霞孤鹜）· https://github.com/lxgw/LxgwWenKai | SIL OFL 1.1 |
-| `cormorant-italic.woff2` | Cormorant Garamond Italic | Copyright 2015 The Cormorant Project Authors · https://github.com/CatharsisFonts/Cormorant | SIL OFL 1.1 |
+| 文件 | 用途 | 上游字体 | 版权 | 协议 |
+| --- | --- | --- | --- | --- |
+| `wenkai-*.woff2`（字体族名 `Fuci WenKai`） | 中文界面字标 / 按钮 / 场景名 | 霞鹜文楷 LXGW WenKai | LXGW（落霞孤鹜）· https://github.com/lxgw/LxgwWenKai | SIL OFL 1.1 |
+| `cormorant-italic.woff2` | 标语 `sleep well.` | Cormorant Garamond Italic | Copyright 2015 The Cormorant Project Authors · https://github.com/CatharsisFonts/Cormorant | SIL OFL 1.1 |
+| `cormorant-latin-500-italic.woff2`（字体族名 `Fuci Cormorant`） | 英文界面全部文案 | Cormorant Garamond Italic（拉丁字符集） | 同上 | SIL OFL 1.1 |
 
-子集化文本由 `tools/fontwork/build.mjs` 从 `index.html` / `style.css` 里提取，
-字体族名改为 `Fuci WenKai`，以便不占用上游的保留字体名（Reserved Font Name）。
+中文子集的用字由 `tools/fontwork/build.mjs` 按 `index.html` / `style.css` 里页面实际
+用到的字符提取，字体族名改为 `Fuci WenKai`，以便不占用上游的保留字体名（Reserved
+Font Name）。英文界面的 `Fuci Cormorant` 是 CSS 里给同一字体的别名，字体文件本身未改动。
 
 协议全文见 [OFL-1.1.txt](OFL-1.1.txt)。要点：
 

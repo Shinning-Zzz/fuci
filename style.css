@@ -96,6 +96,16 @@
   src: url("assets/brand/cormorant-italic.woff2") format("woff2");
   unicode-range: U+73, U+6C, U+65, U+70, U+20, U+77, U+2E;
 }
+/* 英文界面整套文案：Cormorant Garamond 斜体拉丁字符集（~23KB） */
+@font-face {
+  font-family: "Fuci Cormorant";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("assets/brand/cormorant-latin-500-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { height: 100%; }
@@ -236,6 +246,8 @@ h1.title { font-family: "Fuci WenKai", var(--font); font-size: 44px; font-weight
   border: 1px solid var(--line); border-radius: 16px; padding: 6px; }
 .seg button { position: relative; z-index: 1; padding: 11px 0; border-radius: 11px; font-size: 14px; letter-spacing: 1px; color: var(--muted); transition: color .25s; }
 .seg button.on { color: var(--moon); }
+.seg.seg-lang { grid-template-columns: repeat(2, 1fr); }
+.seg.seg-lang button { padding: 8px 0; font-size: 13px; }
 .seg-ind { position: absolute; z-index: 0; top: 6px; bottom: 6px; left: 0; width: 0; border-radius: 11px;
   background: var(--jade-deep); box-shadow: 0 2px 14px rgba(47,122,99,.4);
   transition: transform .32s cubic-bezier(.4,0,.2,1), width .32s cubic-bezier(.4,0,.2,1); }
@@ -442,4 +454,42 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border: none; b
   h1.title { font-size: 26px; letter-spacing: 10px; text-indent: 10px; }
   .tagline { font-size: 15px; }
   .cta { width: 120px; height: 34px; margin-top: 10px; font-size: 13px; }
+}
+
+/* ---------- English UI · Cormorant Garamond italic ---------- */
+html[lang="en"] { --font: "Fuci Cormorant", "Cormorant Garamond", Georgia, serif; }
+html[lang="en"] body { font-family: var(--font); font-style: italic; letter-spacing: .2px; }
+html[lang="en"] .tagline { font-family: "Fuci Cormorant", "Cormorant Garamond", Georgia, serif; }
+html[lang="en"] h1.title { font-family: "Fuci Cormorant", "Cormorant Garamond", Georgia, serif; font-style: italic;
+  font-weight: 500; font-size: 58px; letter-spacing: 3px; text-indent: 3px; line-height: 1.05; }
+html[lang="en"] .cta { font-family: "Fuci Cormorant", "Cormorant Garamond", Georgia, serif; font-style: italic;
+  font-weight: 500; font-size: 19px; letter-spacing: 1.5px; text-indent: 1.5px; }
+html[lang="en"] .amb-chip .amb-name { font-family: "Fuci Cormorant", "Cormorant Garamond", Georgia, serif;
+  font-size: 16px; letter-spacing: .6px; }
+html[lang="en"] .amb-chip .amb-desc { font-family: "Fuci Cormorant", "Cormorant Garamond", Georgia, serif;
+  font-size: 12px; letter-spacing: .3px; }
+html[lang="en"] .ghost-words span { font-family: "Fuci Cormorant", "Cormorant Garamond", Georgia, serif; font-style: italic; }
+html[lang="en"] .pop-head h3, html[lang="en"] .panel h3, html[lang="en"] .intro-card h3 {
+  font-size: 17px; font-weight: 500; letter-spacing: 1.2px; }
+html[lang="en"] .about-block h4 { font-size: 15px; font-weight: 500; letter-spacing: 1px; }
+html[lang="en"] .flab, html[lang="en"] .rowline .lab { font-size: 15px; letter-spacing: .3px; }
+html[lang="en"] .seg button { font-size: 15.5px; letter-spacing: .3px; }
+html[lang="en"] .seg.seg-lang button { font-size: 14px; }
+html[lang="en"] .pop-about, html[lang="en"] .close-sheet { font-size: 15px; letter-spacing: .6px; }
+html[lang="en"] .intro-ok { font-size: 16px; letter-spacing: 1.5px; text-indent: 1.5px; }
+html[lang="en"] .sheet .panel .desc { font-size: 14px; }
+html[lang="en"] .about-block p { font-size: 14px; line-height: 1.6; }
+html[lang="en"] .about-block .tag { font-size: 12px; letter-spacing: .4px; }
+html[lang="en"] .intro-card p { font-size: 14px; line-height: 1.6; }
+html[lang="en"] .intro-never { font-size: 13.5px; }
+html[lang="en"] .toast { font-size: 14px; letter-spacing: .3px; }
+html[lang="en"] .p-hint { font-size: 12px; letter-spacing: .5px; }
+html[lang="en"] .p-paused { font-size: 15px; letter-spacing: .5px; }
+html[lang="en"] .me-sum { font-size: 12.5px; letter-spacing: .2px; }
+@media (max-height: 640px) {
+  html[lang="en"] h1.title { font-size: 42px; }
+}
+@media (max-height: 480px) {
+  html[lang="en"] h1.title { font-size: 30px; letter-spacing: 2px; text-indent: 2px; }
+  html[lang="en"] .cta { font-size: 16px; }
 }

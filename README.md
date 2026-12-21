@@ -70,8 +70,10 @@ fuci/
 ├── style.css              视觉系统（近黑、暖琥珀、胶片颗粒、宽屏幽灵浮词）
 ├── app.js                 音频引擎 + 认知洗牌调度 + 全部交互
 ├── ambient.js             背景垫音（雨声 / 海洋）无缝循环
+├── i18n.js                界面文案（中文 / English）与语言应用
 ├── sw.js                  离线优先的 Service Worker
-├── manifest.webmanifest   PWA 清单
+├── manifest.webmanifest   PWA 清单（中文）
+├── manifest.en.webmanifest PWA 清单（English）
 ├── audition.html          音色试听页（开发用，不参与正式播放流程）
 ├── icons/                 PWA 图标 180 / 192 / 512
 ├── assets/
@@ -79,7 +81,7 @@ fuci/
 │   ├── serena/            另一套音色的少量样本
 │   ├── ambient/           rain.mp3 / ocean.mp3（等功率交叉淡化的无缝循环）
 │   ├── preview/           音色、尾段处理、引导语的试听素材
-│   ├── brand/             霞鹜文楷 + Cormorant 子集字体（含 OFL 协议）
+│   ├── brand/             霞鹜文楷 + Cormorant 字体（含 OFL 协议）
 │   └── keepalive.wav      近静音循环，维持锁屏媒体会话
 ├── tools/                 语音 / 垫音 / 字体 / 图标的生成流水线（见 tools/README.md）
 ├── development-log/       关键节点开发日志与截图
@@ -123,9 +125,16 @@ git 忽略。
 ### 离线与隐私
 
 - Service Worker 安装时预缓存全部词库、垫音与字体，之后 `cache-first`；版本号
-  `fuci-v59`。
+  `fuci-v60`。
 - 没有服务端、没有账号、没有统计上报。设置存在 `localStorage`，音频全部来自本地。
 - 首屏需要下载约 45MB 音频（228 条词占 22MB），之后走缓存。
+
+### 界面语言
+
+左下角月牙的悬浮设置窗里可以切换 **中文 / English**，首次打开时按浏览器语言自动选择。
+英文界面整体使用 Cormorant Garamond 斜体（`assets/brand/cormorant-latin-500-italic.woff2`）；
+切语言时 `<html lang>`、页面标题、无障碍标签、PWA manifest 与锁屏媒体信息都会同步。
+语音词库本身是中文普通话，朗读内容不随界面语言变化。
 
 ## 词库与语音流水线
 
@@ -161,7 +170,7 @@ npm run check     # node tools/check-assets.mjs
 
 ## 已知限制
 
-- 只在中文语境下调过；没有英文词库。
+- 朗读词库只有中文普通话；英文界面下语音内容仍是中文。
 - iOS 的后台音频策略因系统版本而异，锁屏长时间播放建议用 Safari 加入主屏幕。
 - 首屏 45MB 在慢网络下要等一会儿，安装完成后才真正离线。
 - 词库、垫音、字体都还是「一版定稿」，没有做参数化配置。
@@ -194,7 +203,10 @@ the words are meant for your imagination, not your eyes.
 
 There is no build step and no dependencies — run `npm start` (or any static server)
 and open `http://localhost:5173`. Audio assets ship in the repo, so a clone runs
-fully offline. Voice lines were synthesised with Qwen3-TTS on Alibaba Cloud
+fully offline. The interface can be switched between Chinese and English inside the
+crescent settings window (it follows the browser language on first visit); the English
+UI is set in Cormorant Garamond italic, while the spoken words remain Mandarin Chinese.
+Voice lines were synthesised with Qwen3-TTS on Alibaba Cloud
 DashScope; the generation pipeline lives in `tools/`.
 
 Licensed under [MIT](LICENSE); bundled fonts are SIL OFL 1.1

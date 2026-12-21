@@ -5,12 +5,19 @@
   const idle = $("#idle"), playing = $("#playing");
   const pTime = $("#pTime"), toastEl = $("#toast");
   const bridge = $("#bridge");
+  const t = (key, vars) => FuciI18n.t(key, vars);
 
   const SETTINGS_KEY = "fuci.settings";
   const MASTER = 0.9; // 固定主增益：响度校准基准，不再暴露 UI
-  const settings = Object.assign({ min: 30, noise: true, voice: 1, noiseLevel: 0.3, ambient: "rain" }, readSettings());
+  const defaultLang = FuciI18n.defaultLang();
+  const settings = Object.assign(
+    { min: 30, noise: true, voice: 1, noiseLevel: 0.3, ambient: "rain", lang: defaultLang },
+    readSettings()
+  );
   delete settings.vol;
+  if (!FuciI18n.LANGS.includes(settings.lang)) settings.lang = defaultLang;
   if (!FuciAmbient.list.some((a) => a.id === settings.ambient)) settings.ambient = "rain";
+  FuciI18n.apply(settings.lang);
   function readSettings() {
     try { return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; } catch { return {}; }
   }
@@ -41,17 +48,20 @@
     sec = Math.max(0, Math.round(sec));
     return `${String(Math.floor(sec / 60)).padStart(2, "0")}:${String(sec % 60).padStart(2, "0")}`;
   }
-  function syncControls() {
-    for (const seg of [$("#durSeg"), $("#durSeg2")]) {
-      if (!seg) continue;
-      seg.querySelectorAll("button").forEach((b) => b.classList.toggle("on", Number(b.dataset.min) === settings.min));
-      const ind = seg.querySelector(".seg-ind"), act = seg.querySelector("button.on");
-      if (ind && act && act.offsetWidth) {
-        ind.style.width = `${act.offsetWidth}px`;
-        ind.style.transform = `translateX(${act.offsetLeft}px)`;
-      }
+  function syncSeg(seg, isOn) {
+    if (!seg) return;
+    seg.querySelectorAll("button").forEach((b) => b.classList.toggle("on", isOn(b)));
+    const ind = seg.querySelector(".seg-ind"), act = seg.querySelector("button.on");
+    if (ind && act && act.offsetWidth) {
+      ind.style.width = `${act.offsetWidth}px`;
+      ind.style.transform = `translateX(${act.offsetLeft}px)`;
     }
-    $("#durOut").textContent = `${settings.min} 分钟`;
+  }
+  function syncControls() {
+    const durOn = (b) => Number(b.dataset.min) === settings.min;
+    for (const seg of [$("#durSeg"), $("#durSeg2")]) syncSeg(seg, durOn);
+    syncSeg($("#langSeg"), (b) => b.dataset.lang === settings.lang);
+    $("#durOut").textContent = t("duration.value", { n: settings.min });
     for (const sw of [$("#noiseSwitch"), $("#noiseSwitch2")]) {
       if (!sw) continue;
       sw.classList.toggle("on", settings.noise);
@@ -80,9 +90,17 @@
     const sumEl = $("#meSum");
     if (sumEl) {
       const amb = FuciAmbient.list.find((a) => a.id === settings.ambient);
-      sumEl.textContent = `${settings.min} 分钟 · ${settings.noise && amb ? amb.name : "无声"}`;
+      const ambLabel = settings.noise && amb ? t(amb.nameKey) : t("summary.silent");
+      sumEl.textContent = t("summary", { n: settings.min, amb: ambLabel });
     }
     if (state === "idle") pTime.textContent = fmt(settings.min * 60);
+  }
+  /* ---------- 界面语言切换（月牙弹窗内） ---------- */
+  function applyLanguage() {
+    FuciI18n.apply(settings.lang);
+    renderAmbientChips(); // 场景名与描述由 JS 生成，需要按新语言重绘
+    syncControls();
+    if (state !== "idle") setupMediaSession(); // 同步锁屏元数据
   }
   function setScreen(name) {
     idle.classList.toggle("on", name === "idle");
@@ -103,6 +121,16 @@
       settings.min = min;
       saveSettings(); syncControls();
       if (state !== "idle" && delta) adjustDuration(delta);
+    });
+  }
+  const langSeg = $("#langSeg");
+  if (langSeg) {
+    langSeg.addEventListener("click", (e) => {
+      const b = e.target.closest("button[data-lang]");
+      if (!b || b.dataset.lang === settings.lang) return;
+      settings.lang = b.dataset.lang;
+      saveSettings();
+      applyLanguage();
     });
   }
   for (const sw of [$("#noiseSwitch"), $("#noiseSwitch2")]) {
@@ -149,7 +177,7 @@
         b.dataset.amb = a.id;
         b.setAttribute("role", "radio");
         b.setAttribute("aria-checked", "false");
-        b.innerHTML = `${a.mini}<span class="amb-name">${a.name}</span><span class="amb-desc">${a.desc}</span>`;
+        b.innerHTML = `${a.mini}<span class="amb-name">${t(a.nameKey)}</span><span class="amb-desc">${t(a.descKey)}</span>`;
         b.addEventListener("click", () => selectAmbient(a.id));
         g.appendChild(b);
       }
@@ -590,7 +618,7 @@
     if (state !== "idle") return;
     closeSheets();
     closePop();
-    toast("准备声音…");
+    toast(t("toast.preparing"));
     try {
       ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "playback" });
       sessionToken++;
@@ -621,7 +649,7 @@
       teardown();
       state = "idle";
       setScreen("idle");
-      toast("音频初始化失败，请重试");
+      toast(t("toast.failed"));
     }
   }
   function togglePause() {
@@ -645,14 +673,14 @@
     playing.classList.remove("paused");
     setScreen("idle");
     syncControls();
-    if (manual) toast("已结束");
+    if (manual) toast(t("toast.ended"));
   }
   function setupMediaSession() {
     if (!("mediaSession" in navigator)) return;
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: "浮词 · 认知洗牌",
-      artist: "气声低语 · Seren",
-      album: "睡前引导",
+      title: t("media.title"),
+      artist: t("media.artist"),
+      album: t("media.album"),
       artwork: [{ src: "icons/icon-512.png", sizes: "512x512", type: "image/png" }],
     });
     navigator.mediaSession.playbackState = "playing";

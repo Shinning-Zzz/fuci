@@ -72,7 +72,7 @@ node tools/regenerate-pack.mjs
 | --- | --- |
 | `build-ambient-loops.mjs` | 真实环境录音 → 无缝循环 → 响度归一 → mp3。源录音不入库，默认读 `tools/ambient-src/`，可用 `AMBIENT_SRC_DIR` 覆盖 |
 | `make-icons.mjs` | 纯 JS 生成 PWA 图标（无外部依赖） |
-| `fontwork/build.mjs` | 按页面实际用字切霞鹜文楷 / Cormorant 子集，输出 `assets/brand/*.woff2` 与 `faces.css` |
+| `fontwork/build.mjs` | 按页面实际用字切霞鹜文楷子集；Cormorant 输出标语子集 + 英文界面用的拉丁全集，写 `assets/brand/*.woff2` 与 `faces.css` |
 | `fontwork/gen-preview.mjs` | 生成带内嵌字体的静态预览页，便于截图 |
 
 ### 基础设施

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#040807" />
-  <meta name="description" content="浮词 · 认知洗牌助眠。音频主导，屏幕最低刺激。" />
+  <meta name="description" content="浮词 · 认知洗牌助眠。音频主导，屏幕最低刺激。" data-i18n-content="meta.description" />
   <title>浮词 · 认知洗牌助眠</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="icons/icon-192.png" />
@@ -21,11 +21,11 @@
     <div class="canopy"></div>
     <div class="vignette"></div>
     <div class="ghost-words">
-      <span style="--go:.26;--gd:18s;--gl:-2s">松风</span>
-      <span style="--go:.24;--gd:16s;--gl:-7s">舟</span>
-      <span style="--go:.22;--gd:20s;--gl:-13s">雨滴</span>
-      <span style="--go:.25;--gd:19s;--gl:-4s">书页</span>
-      <span style="--go:.28;--gd:15s;--gl:-10s">星屑</span>
+      <span style="--go:.26;--gd:18s;--gl:-2s" data-i18n="ghost.1">松风</span>
+      <span style="--go:.24;--gd:16s;--gl:-7s" data-i18n="ghost.2">舟</span>
+      <span style="--go:.22;--gd:20s;--gl:-13s" data-i18n="ghost.3">雨滴</span>
+      <span style="--go:.25;--gd:19s;--gl:-4s" data-i18n="ghost.4">书页</span>
+      <span style="--go:.28;--gd:15s;--gl:-10s" data-i18n="ghost.5">星屑</span>
     </div>
     <div class="dust">
       <i style="--x:12%;--y:22%;--s:2px;--c:rgba(236,230,216,.45);--dd:26s;--td:7s;--dl:-3s;--tl:-1s"></i>
@@ -57,9 +57,9 @@
       <div class="sea" aria-hidden="true">
         <div class="reflect"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-      <h1 class="title">浮词</h1>
+      <h1 class="title" data-i18n="brand.title">浮词</h1>
       <p class="tagline">sleep well.</p>
-      <button class="cta" id="startBtn">开始</button>
+      <button class="cta" id="startBtn" data-i18n="start">开始</button>
     </div>
   </section>
 
@@ -68,16 +68,16 @@
     <div class="ambient" aria-hidden="true"><div class="glow g1"></div></div>
     <div class="p-ring" aria-hidden="true"></div>
     <div class="p-dot" aria-hidden="true"></div>
-    <div class="p-paused">已暂停 · 轻点继续</div>
-    <div class="p-hint">轻点暂停 / 继续</div>
+    <div class="p-paused" data-i18n="playing.paused">已暂停 · 轻点继续</div>
+    <div class="p-hint" data-i18n="playing.hint">轻点暂停 / 继续</div>
     <div class="p-time" id="pTime">30:00</div>
-    <button class="p-end" id="endBtn" aria-label="结束">
+    <button class="p-end" id="endBtn" aria-label="结束" data-i18n-aria="playing.end">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </section>
 
   <!-- 暖琥珀小月牙 · 可拖拽设置入口 -->
-  <button class="moon-entry" id="moonEntry" aria-label="设置">
+  <button class="moon-entry" id="moonEntry" aria-label="设置" data-i18n-aria="settings.open">
     <span class="me-sway" aria-hidden="true">
       <svg viewBox="0 0 24 24">
         <defs>
@@ -93,15 +93,24 @@
   </button>
 
   <!-- 设置弹窗 · 随月牙原位展开 -->
-  <div class="pop" id="settingsPop" role="dialog" aria-label="设置">
+  <div class="pop" id="settingsPop" role="dialog" aria-label="设置" data-i18n-aria="settings.open">
     <div class="pop-head">
-      <h3>设置</h3>
-      <button class="pop-close" id="popClose" aria-label="关闭">
+      <h3 data-i18n="settings.title">设置</h3>
+      <button class="pop-close" id="popClose" aria-label="关闭" data-i18n-aria="settings.close">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
+    <!-- 界面语言：收纳在现有月牙悬浮窗内 -->
     <div class="field">
-      <div class="flab"><span>会话时长</span><output id="durOut">30 分钟</output></div>
+      <div class="flab"><span data-i18n="settings.language">界面语言</span></div>
+      <div class="seg seg-lang" id="langSeg">
+        <i class="seg-ind" aria-hidden="true"></i>
+        <button type="button" data-lang="zh">中文</button>
+        <button type="button" data-lang="en">English</button>
+      </div>
+    </div>
+    <div class="field">
+      <div class="flab"><span data-i18n="settings.duration">会话时长</span><output id="durOut">30 分钟</output></div>
       <div class="seg" id="durSeg2">
         <i class="seg-ind" aria-hidden="true"></i>
         <button data-min="20">20</button>
@@ -110,61 +119,62 @@
       </div>
     </div>
     <div class="rowline">
-      <div class="lab">背景垫音</div>
+      <div class="lab" data-i18n="settings.bed">背景垫音</div>
       <button class="switch" id="noiseSwitch2" role="switch" aria-checked="false"></button>
     </div>
     <div class="ambient-picker" id="ambientPicker2" hidden>
-      <div class="amb-grid" id="ambientGrid2" role="radiogroup" aria-label="垫音场景"></div>
+      <div class="amb-grid" id="ambientGrid2" role="radiogroup" aria-label="垫音场景" data-i18n-aria="settings.scenes"></div>
     </div>
     <div class="vol-card">
       <div class="vrow">
-        <div class="flab"><span>语音音量</span><output id="voiceOut">100%</output></div>
-        <input type="range" id="voiceRange" min="0" max="100" value="100" aria-label="语音音量" />
+        <div class="flab"><span data-i18n="settings.voice">语音音量</span><output id="voiceOut">100%</output></div>
+        <input type="range" id="voiceRange" min="0" max="100" value="100" aria-label="语音音量" data-i18n-aria="settings.voice" />
       </div>
       <div class="vrow bed" id="bedRowSheet" hidden>
         <div class="div"></div>
-        <div class="flab"><span>垫音音量</span><output id="noiseOut2">30%</output></div>
-        <input type="range" id="noiseRange2" min="0" max="100" value="30" aria-label="垫音音量" />
+        <div class="flab"><span data-i18n="settings.noise">垫音音量</span><output id="noiseOut2">30%</output></div>
+        <input type="range" id="noiseRange2" min="0" max="100" value="30" aria-label="垫音音量" data-i18n-aria="settings.noise" />
       </div>
     </div>
-    <button class="pop-about" id="openAbout">关于浮词</button>
+    <button class="pop-about" id="openAbout" data-i18n="settings.about">关于浮词</button>
   </div>
 
   <!-- about sheet -->
   <div class="sheet" id="aboutSheet">
     <div class="panel">
       <div class="grab"></div>
-      <h3>关于浮词</h3>
-      <p class="desc">认知洗牌（Cognitive Shuffle）助眠工具。</p>
+      <h3 data-i18n="about.title">关于浮词</h3>
+      <p class="desc" data-i18n="about.desc">认知洗牌（Cognitive Shuffle）助眠工具。</p>
       <div class="about-block">
-        <h4>它如何起作用</h4>
-        <p>睡前反刍会让大脑保持清醒。认知洗牌通过一连串互不相关的具体画面，占用「语言—想象」通道，模拟入睡前自然的碎片意象（hypnagogic imagery），把注意力从担忧上牵走，向睡眠过渡。</p>
-        <p>词与词之间留出数秒空白，让你真的「看见」那个画面；越接近结束，间隔越慢、声音越轻，最后归于静默。</p>
+        <h4 data-i18n="about.how.title">它如何起作用</h4>
+        <p data-i18n="about.how.p1">睡前反刍会让大脑保持清醒。认知洗牌通过一连串互不相关的具体画面，占用「语言—想象」通道，模拟入睡前自然的碎片意象（hypnagogic imagery），把注意力从担忧上牵走，向睡眠过渡。</p>
+        <p data-i18n="about.how.p2">词与词之间留出数秒空白，让你真的「看见」那个画面；越接近结束，间隔越慢、声音越轻，最后归于静默。</p>
       </div>
       <div class="about-block">
-        <h4>声音</h4>
-        <p>预生成人声词库：千问 Qwen3-TTS · Seren 气声低语（soft breathy voice），24kHz。228 条意象短语，八个主题，相邻词自动避嫌（不同主题 / 不同声母 / 排除关联词）。</p>
-        <p>背景垫音为真实环境录音（雨声 / 海洋），截取平稳段做等功率交叉淡化无缝循环，响度始终退在人声之后。</p>
-        <span class="tag">音频主导</span><span class="tag">屏幕最低刺激</span><span class="tag">离线可用</span>
+        <h4 data-i18n="about.sound.title">声音</h4>
+        <p data-i18n="about.sound.p1">预生成人声词库：千问 Qwen3-TTS · Seren 气声低语（soft breathy voice），24kHz。228 条意象短语，八个主题，相邻词自动避嫌（不同主题 / 不同声母 / 排除关联词）。</p>
+        <p data-i18n="about.sound.p2">背景垫音为真实环境录音（雨声 / 海洋），截取平稳段做等功率交叉淡化无缝循环，响度始终退在人声之后。</p>
+        <p data-i18n="about.sound.note">朗读内容为中文普通话。</p>
+        <span class="tag" data-i18n="about.tag.audio">音频主导</span><span class="tag" data-i18n="about.tag.screen">屏幕最低刺激</span><span class="tag" data-i18n="about.tag.offline">离线可用</span>
       </div>
       <div class="about-block">
-        <h4>使用建议</h4>
-        <p>躺好、关灯、闭眼。把手机放在一边，声音会陪你。若约二十分钟仍清醒，起来坐一会儿再回来（刺激控制），不必硬躺。</p>
-        <p>本工具用于放松助眠，不替代医疗。长期失眠请咨询专业医生（CBT-I 为一线方案）。</p>
+        <h4 data-i18n="about.tips.title">使用建议</h4>
+        <p data-i18n="about.tips.p1">躺好、关灯、闭眼。把手机放在一边，声音会陪你。若约二十分钟仍清醒，起来坐一会儿再回来（刺激控制），不必硬躺。</p>
+        <p data-i18n="about.tips.p2">本工具用于放松助眠，不替代医疗。长期失眠请咨询专业医生（CBT-I 为一线方案）。</p>
       </div>
-      <button class="close-sheet" data-close>收起</button>
+      <button class="close-sheet" data-close data-i18n="about.close">收起</button>
     </div>
   </div>
 
   <!-- 首次打开 · 简要说明 -->
-  <div class="intro" id="intro" role="dialog" aria-label="浮词简介">
+  <div class="intro" id="intro" role="dialog" aria-label="浮词简介" data-i18n-aria="intro.aria">
     <div class="intro-card">
-      <h3>浮词 · 认知洗牌</h3>
-      <p>认知洗牌：用互不相关的具体意象占用「语言—想象」通道，把注意力从睡前反刍上牵走，模拟入睡前的自然碎片画面。</p>
-      <p>气声逐词低语，词间留白、渐慢渐弱归于静默。躺好、关灯、闭眼，手机放一边。</p>
-      <p>垫音与音量已有合适默认；左下角小月牙随时可调。</p>
-      <label class="intro-never"><input type="checkbox" id="introNever" checked /> 不再显示</label>
-      <button class="intro-ok" id="introOk">知道了</button>
+      <h3 data-i18n="intro.title">浮词 · 认知洗牌</h3>
+      <p data-i18n="intro.p1">认知洗牌：用互不相关的具体意象占用「语言—想象」通道，把注意力从睡前反刍上牵走，模拟入睡前的自然碎片画面。</p>
+      <p data-i18n="intro.p2">气声逐词低语，词间留白、渐慢渐弱归于静默。躺好、关灯、闭眼，手机放一边。</p>
+      <p data-i18n="intro.p3">垫音与音量已有合适默认；左下角小月牙随时可调。</p>
+      <label class="intro-never"><input type="checkbox" id="introNever" checked /> <span data-i18n="intro.never">不再显示</span></label>
+      <button class="intro-ok" id="introOk" data-i18n="intro.ok">知道了</button>
     </div>
   </div>
 
@@ -174,6 +184,7 @@
   <!-- 全屏最顶层胶片颗粒 · 去数码感 -->
   <div class="film-grain" aria-hidden="true"></div>
 
+  <script src="i18n.js"></script>
   <script src="ambient.js"></script>
   <script src="app.js"></script>
 </body>

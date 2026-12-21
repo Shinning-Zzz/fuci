@@ -4,9 +4,9 @@
    解码缓冲全局缓存；运行时修剪 mp3 编码器延迟/填充，保证循环点样本级连续。 */
 window.FuciAmbient = (() => {
   const list = [
-    { id: "rain", name: "雨声", desc: "檐外连雨", file: "assets/ambient/rain.mp3", trim: 0.4,
+    { id: "rain", nameKey: "ambient.rain.name", descKey: "ambient.rain.desc", file: "assets/ambient/rain.mp3", trim: 0.4,
       mini: '<span class="mini mini-rain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>' },
-    { id: "ocean", name: "海洋", desc: "远岸潮息", file: "assets/ambient/ocean.mp3",
+    { id: "ocean", nameKey: "ambient.ocean.name", descKey: "ambient.ocean.desc", file: "assets/ambient/ocean.mp3",
       mini: '<span class="mini mini-ocean" aria-hidden="true"><svg viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0 12c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0"/><path d="M0 22c10-6 20-6 30 0s20 6 30 0 20-6 30 0 20 6 30 0"/></svg></span>' },
   ];
 

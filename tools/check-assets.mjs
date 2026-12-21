@@ -72,16 +72,22 @@ for (const pack of ["assets/serena"]) {
 }
 
 /* ---------- 3. manifest 与图标 ---------- */
-try {
-  const manifest = JSON.parse(read("manifest.webmanifest"));
-  for (const key of ["name", "short_name", "start_url", "display", "icons"]) {
-    if (!manifest[key]) fail(`manifest.webmanifest 缺少 ${key}`);
+for (const file of ["manifest.webmanifest", "manifest.en.webmanifest"]) {
+  if (!exists(file)) {
+    if (file === "manifest.webmanifest") fail("缺少 manifest.webmanifest");
+    continue;
   }
-  for (const icon of manifest.icons || []) {
-    if (!exists(icon.src)) fail(`manifest 图标缺失：${icon.src}`);
+  try {
+    const manifest = JSON.parse(read(file));
+    for (const key of ["name", "short_name", "start_url", "display", "icons"]) {
+      if (!manifest[key]) fail(`${file} 缺少 ${key}`);
+    }
+    for (const icon of manifest.icons || []) {
+      if (!exists(icon.src)) fail(`${file} 图标缺失：${icon.src}`);
+    }
+  } catch (e) {
+    fail(`${file} 解析失败：${e.message}`);
   }
-} catch (e) {
-  fail(`manifest.webmanifest 解析失败：${e.message}`);
 }
 
 /* ---------- 4. index.html / audition.html 的本地引用 ---------- */
@@ -152,6 +158,36 @@ function* walk(dir) {
     if (entry.isDirectory()) yield* walk(full);
     else yield full;
   }
+}
+
+/* ---------- 7. 界面文案（i18n）key 完整性 ---------- */
+try {
+  const src = read("i18n.js");
+  const fakeDoc = {
+    documentElement: { lang: "" },
+    title: "",
+    querySelectorAll: () => [],
+    querySelector: () => null,
+  };
+  const I18n = new Function("window", "document", src + "\nreturn window.FuciI18n;")({}, fakeDoc);
+  const html = read("index.html");
+  const app = read("app.js");
+  const ambient = read("ambient.js");
+  const keys = new Set([
+    ...[...html.matchAll(/data-i18n(?:-aria|-content)?="([^"]+)"/g)].map((m) => m[1]),
+    ...[...app.matchAll(/\bt\(\s*["']([^"']+)["']/g)].map((m) => m[1]),
+    ...[...ambient.matchAll(/(?:name|desc)Key:\s*["']([^"']+)["']/g)].map((m) => m[1]),
+  ]);
+  for (const lang of I18n.LANGS) {
+    I18n.apply(lang);
+    for (const k of keys) {
+      const v = I18n.t(k);
+      if (!v || v === k) fail(`[${lang}] 缺少界面文案：${k}`);
+    }
+  }
+  console.log(`界面语言  ${I18n.LANGS.join(" / ")} · ${keys.size} 个文案 key`);
+} catch (e) {
+  fail(`i18n 校验失败：${e.message}`);
 }
 
 /* ---------- 汇总 ---------- */
