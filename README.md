@@ -122,13 +122,13 @@ git 忽略。
 ### 离线与隐私
 
 - Service Worker 安装时预缓存全部词库、垫音与字体，之后 `cache-first`；版本号
-  `fuci-v63`。
+  `fuci-v64`。
 - 没有服务端、没有账号、没有统计上报。设置存在 `localStorage`，音频全部来自本地。
 - 首屏需要下载约 45MB 音频（228 条词占 22MB），之后走缓存。
 
 ### 界面语言
 
-左下角月牙的悬浮设置窗里可以切换 **中文 / English**，首次打开时按浏览器语言自动选择。
+左下角月牙的悬浮设置窗里可以切换 **中文 / English**，默认显示中文（不跟随浏览器语言，English 只在手动切换后生效并记住选择）。
 英文界面文案使用系统普通字体，英文品牌字标 `Float` 用 Fraunces（`assets/brand/fraunces-latin-400-normal.woff2`），
 标语 `sleep well.` 仍用 Cormorant Garamond 斜体（`assets/brand/cormorant-italic.woff2`）；
 切语言时 `<html lang>`、页面标题、无障碍标签、PWA manifest 与锁屏媒体信息都会同步。
@@ -201,8 +201,8 @@ the words are meant for your imagination, not your eyes.
 
 There is no build step and no dependencies — run `npm start` (or any static server)
 and open `http://localhost:5173`. Audio assets ship in the repo, so a clone runs
-fully offline. The interface can be switched between Chinese and English inside the
-crescent settings window (it follows the browser language on first visit). The English
+fully offline. The interface defaults to Chinese and can be switched to English inside
+the crescent settings window (the choice is remembered). The English
 UI uses the system font, with the Float wordmark in Fraunces and the "sleep well."
 tagline in Cormorant Garamond italic; the spoken words remain Mandarin Chinese.
 Voice lines were synthesised with Qwen3-TTS on Alibaba Cloud

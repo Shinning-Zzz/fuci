@@ -1,5 +1,5 @@
 /* 浮词 Service Worker · 离线优先 */
-const VERSION = "fuci-v63";
+const VERSION = "fuci-v64";
 const SHELL = [
   "./",
   "index.html",

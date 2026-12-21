@@ -158,10 +158,9 @@ window.FuciI18n = (() => {
     return format(str, vars);
   }
 
-  /** 按导航器语言给初始值：中文环境用中文，其余用英文。 */
+  /** 默认中文；English 只在用户在设置里主动切换后生效。 */
   function defaultLang() {
-    const nav = (navigator.languages && navigator.languages[0]) || navigator.language || "zh";
-    return /^zh(?:-|$)/i.test(nav) ? "zh" : "en";
+    return "zh";
   }
 
   /** 应用语言：设置属性、文本、无障碍标签、meta 与 manifest。 */
