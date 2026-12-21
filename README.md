@@ -11,7 +11,7 @@
 [![Check](https://github.com/Shinning-Zzz/fuci/actions/workflows/ci.yml/badge.svg)](https://github.com/Shinning-Zzz/fuci/actions/workflows/ci.yml)
 [![PWA](https://img.shields.io/badge/PWA-离线可用-6b8f83.svg)](manifest.webmanifest)
 [![No build](https://img.shields.io/badge/build-none-c9a35c.svg)](#本地运行)
-[![在线体验](https://img.shields.io/badge/在线体验-fuci-c9a35c.svg)](https://shinning-zzz.github.io/fuci/)
+[![在线体验](https://img.shields.io/badge/在线体验-fuci-c9a35c.svg)](https://fuci-zxmhtpv8eq5.qoder.zone/)
 
 <img src="development-log/screenshots/05-live-v59-hero.png" width="300" alt="浮词待机界面：一轮明月倒影、浮词字标、sleep well. 与开始按钮" />
 
@@ -37,7 +37,7 @@
 
 ## 在线体验
 
-<https://shinning-zzz.github.io/fuci/> —— 手机浏览器打开即可，支持「添加到主屏幕」，
+<https://fuci-zxmhtpv8eq5.qoder.zone/> —— 手机浏览器打开即可，支持「添加到主屏幕」，
 首次加载后完全离线可用。
 
 ## 本地运行
@@ -55,12 +55,9 @@ python -m http.server 5173
 
 ### 部署
 
-仓库根目录本身就是可发布目录，不需要构建命令：
-
-- **GitHub Pages**：Settings → Pages → Source 选 `GitHub Actions`。之后每次 push 到
-  `main`，`.github/workflows/pages.yml` 会直接发布仓库内容。
-- **其它静态托管**（Vercel / Netlify / Cloudflare Pages / Nginx）：根目录指向仓库，
-  构建命令留空，输出目录填 `/`。
+在线版托管在 [Qoder Sites](https://fuci-zxmhtpv8eq5.qoder.zone/)；GitHub 仓库只作源码。
+仓库根目录本身就是可发布目录，不需要构建命令——Vercel / Netlify / Cloudflare Pages /
+Nginx 直接指向仓库根目录即可（构建命令留空，输出目录填 `/`）。
 
 ## 目录结构
 
