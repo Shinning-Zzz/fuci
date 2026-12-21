@@ -72,7 +72,7 @@ node tools/regenerate-pack.mjs
 | --- | --- |
 | `build-ambient-loops.mjs` | 真实环境录音 → 无缝循环 → 响度归一 → mp3。源录音不入库，默认读 `tools/ambient-src/`，可用 `AMBIENT_SRC_DIR` 覆盖 |
 | `make-icons.mjs` | 纯 JS 生成 PWA 图标（无外部依赖） |
-| `fontwork/build.mjs` | 按页面实际用字切霞鹜文楷子集；Cormorant 输出标语子集 + 英文界面用的拉丁全集，写 `assets/brand/*.woff2` 与 `faces.css` |
+| `fontwork/build.mjs` | 按页面实际用字切霞鹜文楷子集；Cormorant 只切 `sleep well.` 子集；Fraunces 提供英文品牌字标字库，写 `assets/brand/*.woff2` 与 `faces.css` |
 | `fontwork/gen-preview.mjs` | 生成带内嵌字体的静态预览页，便于截图 |
 
 ### 基础设施
@@ -86,17 +86,17 @@ node tools/regenerate-pack.mjs
 
 ## 字体子集化需要额外两步
 
-`fontwork/` 依赖 `subset-font`，且需要两份上游字体的 woff2：
+`fontwork/` 依赖 `subset-font`，且需要三份上游字体的 woff2：
 
 ```bash
 cd tools/fontwork
 npm install                 # 安装 subset-font
-npm install @fontsource/lxgw-wenkai @fontsource/cormorant-garamond
-# build.mjs 期望它们在 ./package/ 与 ./cormorant/package/
+npm install @fontsource/lxgw-wenkai @fontsource/cormorant-garamond @fontsource/fraunces
+# build.mjs 期望它们在 ./package/、./cormorant/package/ 与 ./fraunces/package/
 node build.mjs
 ```
 
-`package/`、`cormorant/`、`node_modules/` 都被 git 忽略——字体产物已在
+`package/`、`cormorant/`、`fraunces/`、`node_modules/` 都被 git 忽略——字体产物已在
 `assets/brand/` 里，只有需要重新切字时才要跑这段。
 
 ## 关于 `assets/words/index.json`

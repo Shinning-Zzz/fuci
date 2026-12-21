@@ -1,6 +1,6 @@
 <div align="center">
 
-# 浮词 · fuci
+# 浮词 · float
 
 **睡前把胡思乱想，换成一阵不相干的画面。**
 
@@ -11,7 +11,7 @@
 [![Check](https://github.com/Shinning-Zzz/fuci/actions/workflows/ci.yml/badge.svg)](https://github.com/Shinning-Zzz/fuci/actions/workflows/ci.yml)
 [![PWA](https://img.shields.io/badge/PWA-离线可用-6b8f83.svg)](manifest.webmanifest)
 [![No build](https://img.shields.io/badge/build-none-c9a35c.svg)](#本地运行)
-[![在线体验](https://img.shields.io/badge/在线体验-fuci-c9a35c.svg)](https://fuci2.vercel.app/)
+[![在线体验](https://img.shields.io/badge/在线体验-float-c9a35c.svg)](https://fuci2.vercel.app/)
 
 <img src="development-log/screenshots/05-live-v59-hero.png" width="300" alt="浮词待机界面：一轮明月倒影、浮词字标、sleep well. 与开始按钮" />
 
@@ -78,7 +78,7 @@ fuci/
 │   ├── serena/            另一套音色的少量样本
 │   ├── ambient/           rain.mp3 / ocean.mp3（等功率交叉淡化的无缝循环）
 │   ├── preview/           音色、尾段处理、引导语的试听素材
-│   ├── brand/             霞鹜文楷 + Cormorant 字体（含 OFL 协议）
+│   ├── brand/             霞鹜文楷 + Cormorant + Fraunces 字体（含 OFL 协议）
 │   └── keepalive.wav      近静音循环，维持锁屏媒体会话
 ├── tools/                 语音 / 垫音 / 字体 / 图标的生成流水线（见 tools/README.md）
 ├── development-log/       关键节点开发日志与截图
@@ -122,14 +122,15 @@ git 忽略。
 ### 离线与隐私
 
 - Service Worker 安装时预缓存全部词库、垫音与字体，之后 `cache-first`；版本号
-  `fuci-v60`。
+  `fuci-v62`。
 - 没有服务端、没有账号、没有统计上报。设置存在 `localStorage`，音频全部来自本地。
 - 首屏需要下载约 45MB 音频（228 条词占 22MB），之后走缓存。
 
 ### 界面语言
 
 左下角月牙的悬浮设置窗里可以切换 **中文 / English**，首次打开时按浏览器语言自动选择。
-英文界面整体使用 Cormorant Garamond 斜体（`assets/brand/cormorant-latin-500-italic.woff2`）；
+英文界面文案使用系统普通字体，英文品牌字标 `float` 用 Fraunces（`assets/brand/fraunces-latin-400-normal.woff2`），
+标语 `sleep well.` 仍用 Cormorant Garamond 斜体（`assets/brand/cormorant-italic.woff2`）；
 切语言时 `<html lang>`、页面标题、无障碍标签、PWA manifest 与锁屏媒体信息都会同步。
 语音词库本身是中文普通话，朗读内容不随界面语言变化。
 
@@ -180,7 +181,7 @@ npm run check     # node tools/check-assets.mjs
 ## 许可与致谢
 
 - 代码与音频：[MIT](LICENSE)。
-- 字体：霞鹜文楷（LXGW WenKai）与 Cormorant Garamond，SIL OFL 1.1，已子集化，
+- 字体：霞鹜文楷（LXGW WenKai）、Cormorant Garamond 与 Fraunces，SIL OFL 1.1，已子集化，
   详见 [assets/brand/NOTICE.md](assets/brand/NOTICE.md)。
 - 认知洗牌方法来自 Luc Beaudoin 的 Cognitive Shuffle；本项目只做了声音化的实现，
   与原研究团队无关。
@@ -192,7 +193,7 @@ npm run check     # node tools/check-assets.mjs
 
 ## English
 
-**fuci** (浮词, "floating words") is an audio-first PWA for falling asleep. It reads
+**float** (浮词, "floating words") is an audio-first PWA for falling asleep. It reads
 out one concrete, unrelated image every few seconds — a word, then a gap long enough
 to actually picture it. Over a 20/30/45-minute session the gaps widen from 8s to 18s,
 the voice fades, and the app goes quiet. The screen stays nearly black on purpose:
@@ -201,8 +202,9 @@ the words are meant for your imagination, not your eyes.
 There is no build step and no dependencies — run `npm start` (or any static server)
 and open `http://localhost:5173`. Audio assets ship in the repo, so a clone runs
 fully offline. The interface can be switched between Chinese and English inside the
-crescent settings window (it follows the browser language on first visit); the English
-UI is set in Cormorant Garamond italic, while the spoken words remain Mandarin Chinese.
+crescent settings window (it follows the browser language on first visit). The English
+UI uses the system font, with the float wordmark in Fraunces and the "sleep well."
+tagline in Cormorant Garamond italic; the spoken words remain Mandarin Chinese.
 Voice lines were synthesised with Qwen3-TTS on Alibaba Cloud
 DashScope; the generation pipeline lives in `tools/`.
 

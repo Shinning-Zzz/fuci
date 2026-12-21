@@ -29,6 +29,7 @@ tools/**/*.log
 tools/newvoice-probe/
 tools/voice-clone-probe/
 tools/fontwork/cormorant/
+tools/fontwork/fraunces/
 tools/fontwork/package/
 tools/fontwork/preview-out/
 tools/fontwork/node_modules/

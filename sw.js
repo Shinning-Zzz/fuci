@@ -1,5 +1,5 @@
 /* 浮词 Service Worker · 离线优先 */
-const VERSION = "fuci-v60";
+const VERSION = "fuci-v62";
 const SHELL = [
   "./",
   "index.html",
@@ -27,7 +27,7 @@ const SHELL = [
   "assets/brand/wenkai-117.woff2",
   "assets/brand/wenkai-118.woff2",
   "assets/brand/cormorant-italic.woff2",
-  "assets/brand/cormorant-latin-500-italic.woff2",
+  "assets/brand/fraunces-latin-400-normal.woff2",
 ];
 
 self.addEventListener("install", (e) => {
