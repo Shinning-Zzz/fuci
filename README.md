@@ -2,9 +2,13 @@
 
 # 浮词 · Float
 
+**Audio-first cognitive shuffle sleep aid.**
+**音频主导的认知洗牌助眠 PWA。**
+
+**Turn bedtime rumination into a stream of unrelated images.**
 **睡前把胡思乱想，换成一阵不相干的画面。**
 
-音频主导的认知洗牌（Cognitive Shuffle）助眠 PWA。
+Near-black screen, whispered words, quiet gaps — slower and softer over thirty minutes, ending in silence.
 近黑画面、气声低语、词间留白，三十分钟里越说越慢、越说越轻，最后归于静默。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-8fb3a8.svg)](LICENSE)
